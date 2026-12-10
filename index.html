@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a3a7a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="의정부교회">
-  <meta name="description" content="의정부교회 소식과 성도 앱·사이트, 블로그·카페를 한곳에서">
+  <meta name="description" content="말씀과 소식, 교회의 모든 연결을 한곳에 — 의정부교회 통합 포털">
   <title>의정부교회</title>
   <link rel="icon" href="img/logo.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -47,11 +47,12 @@
       <div class="hero">
         <section class="greet">
           <p class="greet-hi" id="greet">평안한 하루 되세요</p>
-          <h1>오늘도 <em>말씀</em>과 함께해요</h1>
+          <h1>말씀과 소식,<br>교회의 모든 연결을 <em>한곳에</em></h1>
+          <p class="greet-desc">의정부교회의 다양한 소식과 필요한 서비스를 편리하게 만나보세요.</p>
           <p class="visit" id="visit" hidden></p>
           <div class="hero-cta">
-            <a class="btn" href="#sermon">주일말씀 보기</a>
-            <a class="btn ghost" href="#channels">블로그·카페</a>
+            <a class="btn" href="#sermon">주일말씀 다시보기</a>
+            <a class="btn ghost" href="#news">교회 소식 보기</a>
           </div>
         </section>
 
@@ -65,8 +66,9 @@
         <section class="block" id="sermon">
           <div class="block-head">
             <h2>주일말씀</h2>
-            <a class="more" id="sermon-more" href="#" target="_blank" rel="noopener noreferrer">채널 보기 ›</a>
+            <a class="more" id="sermon-more" href="#" target="_blank" rel="noopener noreferrer">전체 말씀 영상 보기 ›</a>
           </div>
+          <p class="block-desc">말씀을 다시 듣고 묵상해 보세요.</p>
           <a class="yt" id="yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 주일말씀 보기 (새 창)">
             <span class="yt-thumb" id="yt-thumb">
               <img class="yt-bg" src="img/01.jpg" alt="">
@@ -87,7 +89,7 @@
             <span class="yt-info">
               <img class="yt-avatar" src="img/logo.png" alt="" width="40" height="38">
               <span class="yt-text">
-                <b id="yt-title">주일말씀 다시보기</b>
+                <b id="yt-title">지난 주일 말씀 다시보기</b>
                 <small><span id="yt-channel">의정부교회</span> · 유튜브에서 열려요</small>
               </span>
               <svg class="yt-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>
@@ -100,10 +102,11 @@
             <h2>성도 앱·사이트</h2>
             <span class="count" id="apps-count"></span>
           </div>
+          <p class="block-desc">자주 사용하는 교회 서비스를 한곳에서</p>
           <ul class="quick" id="quick"></ul>
           <p class="apps-note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
-            <span><b>앱 표시가 없는 사이트</b>는 ‘깨어있는 사람들’ 로그인 후 이용할 수 있어요. 한 번만 로그인하면 자동으로 연동돼요.</span>
+            <span><b>자물쇠 표시</b>가 있는 서비스는 ‘깨어있는 사람들’ 계정으로 로그인한 후 이용해 주세요. 한 번 로그인하면 자동으로 연동돼요.</span>
           </p>
         </section>
       </div>
@@ -111,9 +114,10 @@
       <!-- 교회 소식 -->
       <section class="block" id="news">
         <div class="block-head">
-          <h2>교회 소식</h2>
+          <h2>의정부교회 소식</h2>
           <span class="hint">옆으로 넘겨 보세요</span>
         </div>
+        <p class="block-desc">함께 나누는 교회의 소식과 은혜로운 순간들</p>
         <ul class="carousel" id="carousel"></ul>
         <div class="dots" id="dots" aria-hidden="true"></div>
       </section>
@@ -129,13 +133,16 @@
             <button type="button" data-filter="cafe" aria-pressed="false">카페</button>
           </div>
         </div>
+        <p class="block-desc">말씀과 소식을 나누는 온라인 공간</p>
         <div class="ch" id="ch"></div>
       </section>
 
       <footer>
-        <img src="img/logo.png" alt="" width="28" height="27">
-        <p>의정부교회 통합 포털</p>
+        <img src="img/logo.png" alt="" width="32" height="31">
+        <strong>의정부교회</strong>
+        <p>말씀과 소식, 교회의 모든 연결을 한곳에.</p>
         <p class="total" id="total" hidden></p>
+        <p class="copy">© 의정부교회. All rights reserved.</p>
       </footer>
     </main>
 
@@ -166,7 +173,7 @@
       <div class="search-top">
         <div class="search-field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <input id="q" type="search" placeholder="성경, 기도, 블로그, 카페…" aria-label="메뉴 찾기" autocomplete="off" enterkeyhint="search">
+          <input id="q" type="search" placeholder="찾고 싶은 메뉴를 검색해 보세요." aria-label="메뉴 찾기" autocomplete="off" enterkeyhint="search">
           <button type="button" id="q-clear" aria-label="검색어 지우기" hidden>&times;</button>
         </div>
         <button type="button" class="search-cancel" data-close-search>닫기</button>

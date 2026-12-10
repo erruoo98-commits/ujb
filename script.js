@@ -30,7 +30,8 @@
 const SUNDAY_SERMON = {
   url: 'https://www.youtube.com/@%EC%83%9D%EB%AA%85%EC%9D%98%EB%A7%90%EC%94%80%EC%84%A0%EA%B5%90%ED%9A%8C%EC%9D%98%EC%A0%95',
   channelName: '의정부교회',
-  title: '주일말씀 다시보기',
+  title: '지난 주일 말씀 다시보기',
+  preacher: '',       /* 설교자 이름 (예: '○○○ 목사') — 비워두면 안 보여요 */
   thumb: '',
   videoId: '',
   channelId: '',
@@ -42,8 +43,8 @@ const SECTIONS = [
     title: '교회 소식',
     layout: 'carousel',
     items: [
-      { name: '주일포토 스토리',       short: '주일포토',   desc: '주일소식',                     icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true, thumb: 'img/thumb/photo-story.jpg' },
-      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '깨사모 의정부교회 홈페이지',   icon: 'home',   url: 'https://ujb.jbch.org/', shot: true, thumb: 'img/thumb/homepage.jpg' },
+      { name: '주일 포토 스토리',      short: '포토 스토리',   desc: '예배와 교회 안에서 함께한 순간들', icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true, thumb: 'img/thumb/photo-story.jpg' },
+      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '교회 행사와 주요 소식',           icon: 'home',   url: 'https://ujb.jbch.org/', shot: true, thumb: 'img/thumb/homepage.jpg' },
     ],
   },
   {
@@ -51,57 +52,55 @@ const SECTIONS = [
     title: '성도 앱·사이트',
     layout: 'grid',
     items: [
-      { name: '토브성경',          desc: '라이프성경',        icon: 'book',   appId: '6473773823', scheme: '', direct: true,
+      { name: '토브성경',          desc: '성경 읽기 및 검색',        icon: 'book',   appId: '6473773823', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%ED%86%A0%EB%B8%8C%EC%84%B1%EA%B2%BD/id6473773823',
         android: 'https://play.google.com/store/apps/details?id=org.jbch.tovbible_for_android',
         web: 'https://bible.jbch.org/' },
-      { name: '암송수첩',          desc: '성경 암송 앱',      icon: 'kid',    appId: '1529992404', scheme: '', direct: true,
+      { name: '암송수첩',          desc: '말씀 암송 및 관리',      icon: 'kid',    appId: '1529992404', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%EC%84%B1%EA%B2%BD%EC%95%94%EC%86%A1%EC%88%98%EC%B2%A9/id1529992404',
         android: 'https://play.google.com/store/apps/details?id=com.hkkim.biblerecitationnotebook' },
-      { name: '뿌리깊은싯딤나무',  short: '싯딤나무',   desc: '싯딤나무 Radio',    icon: 'mark',   appId: '552294904', scheme: '', direct: true,
+      { name: '뿌리깊은싯딤나무',  short: '싯딤나무',   desc: '말씀과 찬양 듣기',    icon: 'mark',   appId: '552294904', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%EB%BF%8C%EB%A6%AC%EA%B9%8A%EC%9D%80-%EC%8B%AF%EB%94%A4%EB%82%98%EB%AC%B4/id552294904',
         android: 'https://play.google.com/store/apps/details?id=org.jbch.shittimtree' },
-      { name: '찬송 & 은혜찬송',   short: '찬송가',     desc: '찬송가 보기',       icon: 'music',  url: 'https://osan-chansong.web.app/', shot: true, login: true },
+      { name: '찬송 & 은혜찬송',   short: '찬송가',     desc: '찬송 및 은혜찬송',       icon: 'music',  url: 'https://osan-chansong.web.app/', shot: true, login: true },
       /* 연락처 사이트: 화면 캡처가 공개 화면에 남지 않도록 미리보기 없이 바로 열려요 (noShot + direct) */
-      { name: '성도연락처',        desc: '성도 주소록',       icon: 'people', url: 'https://phone.jbch.org/index.php', shot: true, noShot: true, direct: true, login: true },
-      { name: '임원수첩',          desc: '임원 연락처',       icon: 'notes',  url: 'https://address.jbch.org/', shot: true, noShot: true, direct: true, login: true },
-      { name: '생명선지도',        desc: '생명선 지도',       icon: 'map',    url: 'https://map.jbch.org', shot: true, login: true },
-      { name: '생명기도수첩',      short: '기도수첩',   desc: '함께 드리는 기도',  icon: 'pray',   url: 'https://pray.jbch.org/', shot: true, login: true },
-      { name: '세계선교 현황판',   short: '세계선교',   desc: '세계 선교지 소식',  icon: 'globe',  url: 'https://dlrlgk4506.github.io/worldmission_website/', shot: true, login: true },
+      { name: '성도연락처',        desc: '성도 연락처 확인',       icon: 'people', url: 'https://phone.jbch.org/index.php', shot: true, noShot: true, direct: true, login: true },
+      { name: '임원수첩',          desc: '임원 연락처 및 정보',       icon: 'notes',  url: 'https://address.jbch.org/', shot: true, noShot: true, direct: true, login: true },
+      { name: '생명선지도',        desc: '생명선 위치 지도',       icon: 'map',    url: 'https://map.jbch.org', shot: true, login: true },
+      { name: '생명기도수첩',      short: '기도수첩',   desc: '함께 드리는 기도 제목',  icon: 'pray',   url: 'https://pray.jbch.org/', shot: true, login: true },
+      { name: '세계선교 현황판',   short: '세계선교',   desc: '세계 선교지 현황과 소식',  icon: 'globe',  url: 'https://dlrlgk4506.github.io/worldmission_website/', shot: true, login: true },
     ],
   },
   /* ---------- 블로그·카페 ----------
-     type: 'blog'(블로그) 또는 'cafe'(카페) → 초록/주황 표시가 붙어요
-     feature: true → 크게 보이는 대표 카드 묶음
-     url을 ''(빈칸)으로 두면 "새 블로그·카페 자리"로 비워 둬요.
-     → 나중에 name, desc, type, url만 채우면 바로 카드로 바뀝니다. */
+     두 공간으로 나뉘어 보여요: 의정부교회 / 생명의말씀선교회 공식
+     type: 'blog'(블로그) 또는 'cafe'(카페) → 초록/주황 표시 ('' 이면 표시 없음)
+     url을 ''(빈칸)으로 둔 항목은 "곧 출시될 사이트" 자리로 보여요.
+     → 사이트가 나오면 name, desc, type, url, icon만 채우면 바로 큰 카드로 바뀝니다. */
   {
     id: 'channels',
     title: '블로그·카페',
     layout: 'channels',
     groups: [
       {
-        title: '의정부교회', badge: '대표', feature: true,
+        title: '의정부교회', badge: '대표', logo: 'img/logo.png',
+        desc: '교회 블로그·카페',
+        soonTitle: '곧 출시될 사이트',
         items: [
-          { name: '의정부교회 블로그', short: '교회 블로그', type: 'blog', desc: '주일말씀 리마인드 · 주일말씀 소식', url: 'https://blog.naver.com/soguem26', shot: true, thumb: 'img/thumb/ujb-blog.jpg' },
-          { name: '의정부교회 카페',   short: '교회 카페',   type: 'cafe', desc: '주일말씀 소식 카페',                 url: 'https://cafe.naver.com/jbchujb',  shot: true, thumb: 'img/thumb/ujb-cafe.jpg' },
+          { name: '의정부교회 블로그', short: '교회 블로그', type: 'blog', desc: '주일말씀과 교회 소식을 기록하는 공간', url: 'https://blog.naver.com/soguem26', shot: true, prefer: 'screen', thumb: 'img/thumb/ujb-blog.jpg' },
+          { name: '의정부교회 카페',   short: '교회 카페',   type: 'cafe', desc: '성도들과 소식을 나누는 교제 공간',     url: 'https://cafe.naver.com/jbchujb',  shot: true, prefer: 'screen', thumb: 'img/thumb/ujb-cafe.jpg' },
+          /* 곧 출시될 사이트 4곳 — 예) { name: '○○ 블로그', type: 'blog', desc: '한 줄 소개', url: 'https://…', shot: true }, */
+          { name: '', url: '' },
+          { name: '', url: '' },
+          { name: '', url: '' },
+          { name: '', url: '' },
         ],
       },
       {
-        title: '생명의말씀선교회', feature: true,
+        title: '생명의말씀선교회', badge: '공식', icon: 'globe', tone: 'mission',
+        desc: '선교회 공식 블로그·카페',
         items: [
-          { name: '생명의말씀선교회 블로그', short: '선교회 블로그', type: 'blog', desc: '생명의말씀선교회 공식 블로그', url: 'https://blog.naver.com/lifeword01', shot: true, thumb: 'img/thumb/lifeword-blog.jpg' },
-          { name: '생명의말씀선교회 카페',   short: '선교회 카페',   type: 'cafe', desc: '생명의말씀선교회 공식 카페',   url: 'https://cafe.naver.com/jbchorg',   shot: true, thumb: 'img/thumb/lifeword-cafe.jpg' },
-        ],
-      },
-      {
-        title: '함께 보는 블로그·카페',
-        items: [
-          /* 예) { name: '○○ 블로그', type: 'blog', desc: '한 줄 소개', url: 'https://blog.naver.com/○○', shot: true }, */
-          { name: '', type: 'blog', desc: '', url: '' },
-          { name: '', type: 'blog', desc: '', url: '' },
-          { name: '', type: 'cafe', desc: '', url: '' },
-          { name: '', type: 'cafe', desc: '', url: '' },
+          { name: '생명의말씀선교회 블로그', short: '선교회 블로그', type: 'blog', desc: '선교회의 다양한 말씀과 소식', url: 'https://blog.naver.com/lifeword01', shot: true, prefer: 'screen', thumb: 'img/thumb/lifeword-blog.jpg' },
+          { name: '생명의말씀선교회 카페',   short: '선교회 카페',   type: 'cafe', desc: '말씀과 교제의 소통 공간',     url: 'https://cafe.naver.com/jbchorg',   shot: true, prefer: 'screen', thumb: 'img/thumb/lifeword-cafe.jpg' },
         ],
       },
     ],
@@ -112,10 +111,13 @@ const SECTIONS = [
 const SEARCH_CHIPS = ['성경', '기도', '찬송', '블로그', '카페', '선교'];
 
 /* 로그인 안내 — login:true 인 사이트(앱이 아닌 것)에 보여요 */
-const LOGIN_NOTE = '‘깨어있는 사람들’ 로그인 후 이용할 수 있어요. 한 번만 로그인하면 자동으로 연동돼요.';
+const LOGIN_NOTE = '‘깨어있는 사람들’ 계정으로 로그인한 후 이용해 주세요. 한 번 로그인하면 자동으로 연동돼요.';
 
-/* 아직 채우지 않은 블로그·카페 자리를 보여줄지 (false면 숨김) */
-const SHOW_EMPTY_SLOTS = true;
+/* 아직 채우지 않은 "곧 출시될 사이트" 자리 표시 방법
+   'notice' → 빈 카드 대신 "새 사이트 N곳이 곧 열려요" 한 줄 안내 (추천)
+   'cards'  → 점선 빈 카드로 자리 보여주기
+   false    → 아무것도 안 보이기 */
+const SHOW_EMPTY_SLOTS = 'notice';
 
 /* ---------------- 아이콘 ---------------- */
 const ICONS = {
@@ -123,6 +125,7 @@ const ICONS = {
   chat:   '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   cafe:   '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/>',
   plus:   '<path d="M12 6v12M6 12h12"/>',
+  lock:   '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
   home:   '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
   news:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   camera: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -237,7 +240,8 @@ function resolveImage(it) {
     if (ogImg) ogW = ogImg.naturalWidth || ogW;
 
     let img = '', kind = '';
-    if (ogImg && ogW >= 600) { img = og; kind = 'og'; }                      /* 큰 사진 */
+    if (it.prefer === 'screen' && !it.noShot && (img = await captureMain(it.url))) kind = 'shot';   /* 실제 화면 우선 */
+    else if (ogImg && ogW >= 600) { img = og; kind = 'og'; }                      /* 큰 사진 */
     else if (!it.noShot && (img = await captureMain(it.url))) kind = 'shot';   /* 3) 메인 화면 */
     else if (ogImg) { img = og; kind = 'logo'; }                               /* 4) 작은 로고 */
 
@@ -260,7 +264,9 @@ function linkAttrs(it, key) {
 }
 
 function tileIcon(it) {
-  return `<span class="tile-icon"${it.appId ? ` data-app="${it.appId}"` : ''}>${svg(it.icon)}${it.appId ? '<span class="tag">앱</span>' : ''}</span>`;
+  const tag = it.appId ? '<span class="tag">앱</span>'
+    : it.login ? `<span class="tag lock" title="로그인 필요">${svg('lock')}</span>` : '';
+  return `<span class="tile-icon"${it.appId ? ` data-app="${it.appId}"` : ''}>${svg(it.icon)}${tag}</span>`;
 }
 
 function tileHTML(it, key, i) {
@@ -297,37 +303,41 @@ function featureHTML(it, key) {
         <span class="ch-go">바로 가기 ${svg('chev', 'chev')}</span></span>
     </a></li>`;
 }
-function rowHTML(it, key) {
-  return `<li data-key="${key}" data-type="${esc(it.type || '')}">
-    <a class="ch-row" ${linkAttrs(it, key)} aria-label="${esc(it.name)} — ${esc(it.desc || '')}">
-      <span class="ch-thumb ${esc(it.type || '')}">${svg(it.icon)}</span>
-      <span class="ch-body">${pillHTML(it.type)}<b>${esc(it.name)}</b><small>${esc(it.desc || '')}</small></span>
-      ${svg('chev', 'chev')}
-    </a></li>`;
-}
-const emptyHTML = () => `<li class="is-empty" data-type="">
-    <div class="ch-row blank" aria-hidden="true">
+const slotHTML = () => `<li class="is-empty" data-type="">
+    <div class="ch-row blank">
       <span class="ch-thumb">${svg('plus')}</span>
-      <span class="ch-body"><b>새 블로그·카페 자리</b><small>곧 추가될 예정이에요</small></span>
+      <span class="ch-body"><b>곧 출시 예정</b><small>새 사이트 자리</small></span>
     </div></li>`;
 
 function renderChannels(sec, si) {
   let filled = 0;
   document.getElementById('ch').innerHTML = sec.groups.map((g, gi) => {
-    let shown = 0;
-    const list = g.items.map((it, ii) => {
-      if (!it.url) { if (!SHOW_EMPTY_SLOTS) return ''; shown++; return emptyHTML(); }
+    const cards = [], soon = [];
+    g.items.forEach((it, ii) => {
+      if (!it.url) { if (SHOW_EMPTY_SLOTS) soon.push(slotHTML()); return; }
       const key = `${si}-${gi}-${ii}`;
-      ITEMS[key] = { icon: (TYPE[it.type] || {}).icon || 'globe', ...it, section: sec.title };
+      ITEMS[key] = { icon: (TYPE[it.type] || {}).icon || 'globe', ...it, section: g.title };
       tintOf[key] = it.type === 'cafe' ? 3 : 1;
-      shown++; filled++;
-      return g.feature ? featureHTML(ITEMS[key], key) : rowHTML(ITEMS[key], key);
-    }).join('');
-    if (!shown) return '';
-    const cls = g.feature ? 'feature' : (shown > 2 ? 'span-2' : '');
-    return `<div class="ch-group ${cls}">
-      <h3 class="ch-title">${esc(g.title)}${g.badge ? `<small>${esc(g.badge)}</small>` : ''}</h3>
-      <ul class="${g.feature ? 'ch-feature-list' : 'ch-list'}">${list}</ul></div>`;
+      filled++;
+      cards.push(featureHTML(ITEMS[key], key));
+    });
+    if (!cards.length && !soon.length) return '';
+    const mark = g.logo ? `<img src="${esc(g.logo)}" alt="">` : svg(g.icon || 'globe');
+    return `<section class="ch-panel${g.tone ? ` tone-${esc(g.tone)}` : ''}" aria-labelledby="ch-name-${gi}">
+      <header class="ch-head">
+        <span class="ch-logo" aria-hidden="true">${mark}</span>
+        <div class="ch-head-text">
+          <h3 class="ch-name" id="ch-name-${gi}">${esc(g.title)}${g.badge ? `<small>${esc(g.badge)}</small>` : ''}</h3>
+          ${g.desc ? `<span>${esc(g.desc)}</span>` : ''}
+        </div>
+      </header>
+      ${cards.length ? `<ul class="ch-feature-list">${cards.join('')}</ul>` : ''}
+      ${soon.length && SHOW_EMPTY_SLOTS === 'cards' ? `<div class="ch-sub">
+        <h4 class="ch-subtitle">${esc(g.soonTitle || '곧 출시될 사이트')}<span>${soon.length}</span></h4>
+        <ul class="ch-list soon">${soon.join('')}</ul></div>` : ''}
+      ${soon.length && SHOW_EMPTY_SLOTS === 'notice' ? `<div class="ch-sub">
+        <p class="ch-soon">${svg('plus')}<span>새 사이트 <b>${soon.length}곳</b>이 곧 열려요</span></p></div>` : ''}
+    </section>`;
   }).join('');
   document.getElementById('ch-count').textContent = filled;
 }
@@ -383,11 +393,11 @@ function paintThumb(key, box) {
   await Promise.all([worker(), worker(), worker()]);
 })();
 
-/* PC: 일반 묶음이 하나만 보이면 한 줄 전체를 쓰게 */
+/* PC: 공간이 하나만 보이면 한 줄 전체를 쓰게 */
 function layoutGroups() {
-  const groups = [...document.querySelectorAll('#ch .ch-group')];
-  const rest = groups.filter((g) => !g.hidden && !g.classList.contains('feature'));
-  groups.forEach((g) => g.classList.toggle('solo', rest.length === 1 && rest[0] === g));
+  const panels = [...document.querySelectorAll('#ch .ch-panel')];
+  const shown = panels.filter((p) => !p.hidden);
+  panels.forEach((p) => p.classList.toggle('solo', shown.length === 1));
 }
 layoutGroups();
 
@@ -398,15 +408,11 @@ function setFilter(type) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  const groups = [...document.querySelectorAll('#ch .ch-group')];
-  groups.forEach((g) => {
-    let any = false;
-    g.querySelectorAll('li').forEach((li) => {
-      const show = type === 'all' || li.dataset.type === type;
-      li.hidden = !show;
-      if (show) any = true;
-    });
-    g.hidden = !any;
+  const visible = (li) => type === 'all' || li.dataset.type === type;
+  document.querySelectorAll('#ch .ch-panel').forEach((p) => {
+    p.querySelectorAll('li').forEach((li) => { li.hidden = !visible(li); });
+    p.querySelectorAll('.ch-sub').forEach((sub) => { sub.hidden = type !== 'all'; });
+    p.hidden = !p.querySelector('li:not([hidden])');
   });
   layoutGroups();
   if (window.gsap && !reduceMotion) {
@@ -472,7 +478,9 @@ paintAppIcons();
   document.getElementById('today').textContent =
     `${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}요일${sunday ? ' · 주일' : ''}`;
   const h = d.getHours();
-  const hi = sunday ? '복된 주일이에요' : h < 11 ? '좋은 아침이에요' : h < 18 ? '평안한 오후 되세요' : '편안한 저녁 되세요';
+  /* 메인 인사 — 고정 문구. ''(빈칸)으로 두면 시간대별 인사(좋은 아침이에요 등)로 바뀌어요 */
+  const GREETING = '평안한 하루 되세요';
+  const hi = GREETING || (sunday ? '복된 주일이에요' : h < 11 ? '좋은 아침이에요' : h < 18 ? '평안한 오후 되세요' : '편안한 저녁 되세요');
   document.getElementById('greet').textContent = hi;
 })();
 
@@ -509,10 +517,11 @@ async function showVisitors() {
     ]);
     if (!dev) { try { localStorage.setItem('ujb-visit', JSON.stringify({ day: today, total: true })); } catch (e) { /* 저장 불가 */ } }
     const visit = document.getElementById('visit');
-    visit.textContent = `오늘 ${day.toLocaleString('ko-KR')}명이 함께하고 있어요`;
+    visit.textContent = `오늘 ${day.toLocaleString('ko-KR')}명이 방문했어요`;
+    visit.title = '같은 기기는 하루 한 번만 세요 (기기 기준 집계)';
     visit.hidden = false;
     const totalEl = document.getElementById('total');
-    totalEl.textContent = `누적 방문 ${total.toLocaleString('ko-KR')}명`;
+    totalEl.textContent = `누적 방문 ${total.toLocaleString('ko-KR')}회 · 기기 기준 집계`;
     totalEl.hidden = false;
     if (window.gsap && !reduceMotion) gsap.from(visit, { y: 8, opacity: 0, duration: 0.5, ease: 'power3.out' });
   } catch (e) { /* 불러오지 못하면 숫자는 숨겨요 */ }
@@ -525,8 +534,9 @@ async function showVisitors() {
   const titleEl = document.getElementById('yt-title');
   const dateEl = document.getElementById('yt-date');
   const more = document.getElementById('sermon-more');
-  document.getElementById('yt-channel').textContent = SUNDAY_SERMON.channelName || '유튜브';
-  titleEl.textContent = SUNDAY_SERMON.title || '주일말씀 다시보기';
+  document.getElementById('yt-channel').textContent =
+    [SUNDAY_SERMON.channelName || '유튜브', SUNDAY_SERMON.preacher].filter(Boolean).join(' · ');
+  titleEl.textContent = SUNDAY_SERMON.title || '지난 주일 말씀 다시보기';
 
   const setLink = (url) => {
     [card, more].forEach((a) => {
@@ -959,7 +969,7 @@ tabs.forEach((a) => a.addEventListener('click', () => setTab(a.dataset.tab)));
     y: 14, scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.8)', stagger: 0.04, clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '.quick', start: 'top 88%', once: true },
   });
-  gsap.from('#ch .ch-group', {
+  gsap.from('#ch .ch-panel', {
     y: 28, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '#ch', start: 'top 90%', once: true },
   });
