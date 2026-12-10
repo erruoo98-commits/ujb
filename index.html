@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a3a7a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="의정부교회">
-  <meta name="description" content="의정부교회 소식과 성도 앱·사이트를 한곳에서">
+  <meta name="description" content="의정부교회 소식과 성도 앱·사이트, 블로그·카페를 한곳에서">
   <title>의정부교회</title>
   <link rel="icon" href="img/logo.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -18,77 +18,97 @@
 <body>
   <div class="app">
 
-    <!-- 상단 바 -->
+    <!-- 상단 바 (PC에서는 메뉴가 함께 보여요) -->
     <header class="appbar" id="appbar">
-      <a class="brand" href="#top" aria-label="맨 위로">
-        <img src="img/logo.png" alt="" width="40" height="38">
-        <span class="brand-text">
-          <strong>의정부교회</strong>
-          <small id="today"></small>
-        </span>
-      </a>
-      <button type="button" class="icon-btn" data-open-search aria-label="메뉴 찾기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      </button>
-    </header>
-
-    <main id="top">
-      <!-- 인사 + 방문자 -->
-      <section class="greet">
-        <p class="greet-hi" id="greet">평안한 하루 되세요</p>
-        <h1>오늘도 <em>말씀</em>과 함께해요</h1>
-        <p class="visit" id="visit" hidden></p>
-      </section>
-
-      <!-- 올해 표어 -->
-      <figure class="slogan">
-        <img src="img/01.jpg" alt="2026 의정부교회 슬로건 — 열정, 열심, 열망으로 보내는 한 해. 부지런하여 게으르지 말고 열심을 품고 주를 섬기라 (롬 12:11)" width="800" height="404">
-      </figure>
-
-      <!-- 주일말씀 -->
-      <section class="block" id="sermon">
-        <div class="block-head">
-          <h2>주일말씀</h2>
-          <a class="more" id="sermon-more" href="#" target="_blank" rel="noopener noreferrer">채널 보기 ›</a>
-        </div>
-        <a class="yt" id="yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 주일말씀 보기 (새 창)">
-          <span class="yt-thumb" id="yt-thumb">
-            <img class="yt-bg" src="img/01.jpg" alt="">
-            <span class="yt-cover" id="yt-cover">
-              <img src="img/logo.png" alt="" width="44" height="42">
-              <b>주일말씀</b>
-              <small>다시보기</small>
-            </span>
-            <span class="yt-badge">
-              <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg>
-              YouTube
-            </span>
-            <span class="yt-play" aria-hidden="true">
-              <svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
-            </span>
-            <span class="yt-date" id="yt-date" hidden></span>
-          </span>
-          <span class="yt-info">
-            <img class="yt-avatar" src="img/logo.png" alt="" width="40" height="38">
-            <span class="yt-text">
-              <b id="yt-title">주일말씀 다시보기</b>
-              <small><span id="yt-channel">의정부교회</span> · 유튜브에서 열려요</small>
-            </span>
-            <svg class="yt-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>
+      <div class="appbar-in wrap">
+        <a class="brand" href="#top" aria-label="맨 위로">
+          <img src="img/logo.png" alt="" width="40" height="38">
+          <span class="brand-text">
+            <strong>의정부교회</strong>
+            <small id="today"></small>
           </span>
         </a>
-      </section>
+        <nav class="topnav" aria-label="주요 메뉴">
+          <a href="#sermon" data-tab="sermon">주일말씀</a>
+          <a href="#apps" data-tab="apps">앱·사이트</a>
+          <a href="#news" data-tab="news">교회 소식</a>
+          <a href="#channels" data-tab="channels">블로그·카페</a>
+        </nav>
+        <button type="button" class="icon-btn search-btn" data-open-search aria-label="메뉴 찾기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span class="lbl">메뉴 찾기</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </header>
 
-      <!-- 성도 앱·사이트 (빠른 메뉴) -->
-      <section class="block" id="apps">
-        <div class="block-head">
-          <h2>성도 앱·사이트</h2>
-          <span class="count" id="apps-count"></span>
-        </div>
-        <ul class="quick" id="quick"></ul>
-      </section>
+    <main id="top" class="wrap">
+      <!-- 인사 + 표어 (PC에서는 좌우로) -->
+      <div class="hero">
+        <section class="greet">
+          <p class="greet-hi" id="greet">평안한 하루 되세요</p>
+          <h1>오늘도 <em>말씀</em>과 함께해요</h1>
+          <p class="visit" id="visit" hidden></p>
+          <div class="hero-cta">
+            <a class="btn" href="#sermon">주일말씀 보기</a>
+            <a class="btn ghost" href="#channels">블로그·카페</a>
+          </div>
+        </section>
 
-      <!-- 교회 소식 (옆으로 넘기기) -->
+        <figure class="slogan">
+          <img src="img/01.jpg" alt="2026 의정부교회 슬로건 — 열정, 열심, 열망으로 보내는 한 해. 부지런하여 게으르지 말고 열심을 품고 주를 섬기라 (롬 12:11)" width="800" height="404">
+        </figure>
+      </div>
+
+      <!-- 주일말씀 + 앱·사이트 (PC에서는 나란히) -->
+      <div class="duo">
+        <section class="block" id="sermon">
+          <div class="block-head">
+            <h2>주일말씀</h2>
+            <a class="more" id="sermon-more" href="#" target="_blank" rel="noopener noreferrer">채널 보기 ›</a>
+          </div>
+          <a class="yt" id="yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 주일말씀 보기 (새 창)">
+            <span class="yt-thumb" id="yt-thumb">
+              <img class="yt-bg" src="img/01.jpg" alt="">
+              <span class="yt-cover" id="yt-cover">
+                <img src="img/logo.png" alt="" width="44" height="42">
+                <b>주일말씀</b>
+                <small>다시보기</small>
+              </span>
+              <span class="yt-badge">
+                <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></svg>
+                YouTube
+              </span>
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+              </span>
+              <span class="yt-date" id="yt-date" hidden></span>
+            </span>
+            <span class="yt-info">
+              <img class="yt-avatar" src="img/logo.png" alt="" width="40" height="38">
+              <span class="yt-text">
+                <b id="yt-title">주일말씀 다시보기</b>
+                <small><span id="yt-channel">의정부교회</span> · 유튜브에서 열려요</small>
+              </span>
+              <svg class="yt-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>
+            </span>
+          </a>
+        </section>
+
+        <section class="block" id="apps">
+          <div class="block-head">
+            <h2>성도 앱·사이트</h2>
+            <span class="count" id="apps-count"></span>
+          </div>
+          <ul class="quick" id="quick"></ul>
+          <p class="apps-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
+            <span><b>앱 표시가 없는 사이트</b>는 ‘깨어있는 사람들’ 로그인 후 이용할 수 있어요. 한 번만 로그인하면 자동으로 연동돼요.</span>
+          </p>
+        </section>
+      </div>
+
+      <!-- 교회 소식 -->
       <section class="block" id="news">
         <div class="block-head">
           <h2>교회 소식</h2>
@@ -98,6 +118,20 @@
         <div class="dots" id="dots" aria-hidden="true"></div>
       </section>
 
+      <!-- 블로그·카페 -->
+      <section class="block" id="channels">
+        <div class="block-head has-seg">
+          <h2>블로그·카페</h2>
+          <span class="count" id="ch-count"></span>
+          <div class="seg" role="group" aria-label="종류 고르기">
+            <button type="button" class="on" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" data-filter="blog" aria-pressed="false">블로그</button>
+            <button type="button" data-filter="cafe" aria-pressed="false">카페</button>
+          </div>
+        </div>
+        <div class="ch" id="ch"></div>
+      </section>
+
       <footer>
         <img src="img/logo.png" alt="" width="28" height="27">
         <p>의정부교회 통합 포털</p>
@@ -105,7 +139,7 @@
       </footer>
     </main>
 
-    <!-- 하단 탭 -->
+    <!-- 하단 탭 (모바일·태블릿) -->
     <nav class="tabbar" aria-label="바로가기">
       <a href="#top" data-tab="top" class="on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>홈</span>
@@ -119,28 +153,31 @@
       <a href="#news" data-tab="news">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v16H6a2 2 0 0 1-2-2V5z"/><path d="M16 8h4v10a2 2 0 0 1-4 0M8 8h5M8 12h5M8 16h3"/></svg><span>소식</span>
       </a>
-      <button type="button" data-open-search>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>찾기</span>
-      </button>
+      <a href="#channels" data-tab="channels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>블로그·카페</span>
+      </a>
     </nav>
   </div>
 
-  <!-- 메뉴 찾기 -->
+  <!-- 메뉴 찾기 (모바일: 전체 화면 / 태블릿·PC: 가운데 창) -->
   <div class="search-page" id="search" hidden role="dialog" aria-modal="true" aria-label="메뉴 찾기">
-    <div class="search-top">
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="q" type="search" placeholder="성경, 기도, 찬송…" aria-label="메뉴 찾기" autocomplete="off" enterkeyhint="search">
-        <button type="button" id="q-clear" aria-label="검색어 지우기" hidden>&times;</button>
+    <div class="search-bg" data-close-search></div>
+    <div class="search-panel">
+      <div class="search-top">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="q" type="search" placeholder="성경, 기도, 블로그, 카페…" aria-label="메뉴 찾기" autocomplete="off" enterkeyhint="search">
+          <button type="button" id="q-clear" aria-label="검색어 지우기" hidden>&times;</button>
+        </div>
+        <button type="button" class="search-cancel" data-close-search>닫기</button>
       </div>
-      <button type="button" class="search-cancel" data-close-search>닫기</button>
+      <div class="chips" id="chips"></div>
+      <ul class="results" id="results"></ul>
+      <p class="empty" id="empty" hidden>찾는 메뉴가 없어요.<br>다른 단어로 찾아 보세요.</p>
     </div>
-    <div class="chips" id="chips"></div>
-    <ul class="results" id="results"></ul>
-    <p class="empty" id="empty" hidden>찾는 메뉴가 없어요.<br>다른 단어로 찾아 보세요.</p>
   </div>
 
-  <!-- 미리보기 (아래에서 올라오는 창) -->
+  <!-- 미리보기 (모바일: 아래에서 올라오는 창 / 태블릿·PC: 가운데 창) -->
   <div id="viewer" class="viewer" hidden>
     <div class="viewer-bg" data-close></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="viewer-title" id="sheet">

@@ -42,10 +42,8 @@ const SECTIONS = [
     title: '교회 소식',
     layout: 'carousel',
     items: [
-      { name: '블로그_주일말씀 소식',  short: '블로그',     desc: '주일말씀 리마인드',            icon: 'blog',   url: 'https://blog.naver.com/soguem26', shot: true },
-      { name: '카페_주일말씀 소식',    short: '카페',       desc: '주일말씀 소식 카페',           icon: 'chat',   url: 'https://cafe.naver.com/jbchujb', shot: true },
-      { name: '주일포토 스토리',       short: '주일포토',   desc: '주일소식',                     icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true },
-      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '깨사모 의정부교회 홈페이지',   icon: 'home',   url: 'https://ujb.jbch.org/', shot: true },
+      { name: '주일포토 스토리',       short: '주일포토',   desc: '주일소식',                     icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true, thumb: 'img/thumb/photo-story.jpg' },
+      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '깨사모 의정부교회 홈페이지',   icon: 'home',   url: 'https://ujb.jbch.org/', shot: true, thumb: 'img/thumb/homepage.jpg' },
     ],
   },
   {
@@ -63,24 +61,68 @@ const SECTIONS = [
       { name: '뿌리깊은싯딤나무',  short: '싯딤나무',   desc: '싯딤나무 Radio',    icon: 'mark',   appId: '552294904', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%EB%BF%8C%EB%A6%AC%EA%B9%8A%EC%9D%80-%EC%8B%AF%EB%94%A4%EB%82%98%EB%AC%B4/id552294904',
         android: 'https://play.google.com/store/apps/details?id=org.jbch.shittimtree' },
-      { name: '찬송 & 은혜찬송',   short: '찬송가',     desc: '찬송가 보기',       icon: 'music',  url: 'https://osan-chansong.web.app/', shot: true },
+      { name: '찬송 & 은혜찬송',   short: '찬송가',     desc: '찬송가 보기',       icon: 'music',  url: 'https://osan-chansong.web.app/', shot: true, login: true },
       /* 연락처 사이트: 화면 캡처가 공개 화면에 남지 않도록 미리보기 없이 바로 열려요 (noShot + direct) */
-      { name: '성도연락처',        desc: '성도 주소록',       icon: 'people', url: 'https://phone.jbch.org/index.php', shot: true, noShot: true, direct: true },
-      { name: '임원수첩',          desc: '임원 연락처',       icon: 'notes',  url: 'https://address.jbch.org/', shot: true, noShot: true, direct: true },
-      { name: '생명선지도',        desc: '생명선 지도',       icon: 'map',    url: 'https://map.jbch.org', shot: true },
-      { name: '생명기도수첩',      short: '기도수첩',   desc: '함께 드리는 기도',  icon: 'pray',   url: 'https://pray.jbch.org/', shot: true },
-      { name: '세계선교 현황판',   short: '세계선교',   desc: '세계 선교지 소식',  icon: 'globe',  url: 'https://dlrlgk4506.github.io/worldmission_website/', shot: true },
+      { name: '성도연락처',        desc: '성도 주소록',       icon: 'people', url: 'https://phone.jbch.org/index.php', shot: true, noShot: true, direct: true, login: true },
+      { name: '임원수첩',          desc: '임원 연락처',       icon: 'notes',  url: 'https://address.jbch.org/', shot: true, noShot: true, direct: true, login: true },
+      { name: '생명선지도',        desc: '생명선 지도',       icon: 'map',    url: 'https://map.jbch.org', shot: true, login: true },
+      { name: '생명기도수첩',      short: '기도수첩',   desc: '함께 드리는 기도',  icon: 'pray',   url: 'https://pray.jbch.org/', shot: true, login: true },
+      { name: '세계선교 현황판',   short: '세계선교',   desc: '세계 선교지 소식',  icon: 'globe',  url: 'https://dlrlgk4506.github.io/worldmission_website/', shot: true, login: true },
+    ],
+  },
+  /* ---------- 블로그·카페 ----------
+     type: 'blog'(블로그) 또는 'cafe'(카페) → 초록/주황 표시가 붙어요
+     feature: true → 크게 보이는 대표 카드 묶음
+     url을 ''(빈칸)으로 두면 "새 블로그·카페 자리"로 비워 둬요.
+     → 나중에 name, desc, type, url만 채우면 바로 카드로 바뀝니다. */
+  {
+    id: 'channels',
+    title: '블로그·카페',
+    layout: 'channels',
+    groups: [
+      {
+        title: '의정부교회', badge: '대표', feature: true,
+        items: [
+          { name: '의정부교회 블로그', short: '교회 블로그', type: 'blog', desc: '주일말씀 리마인드 · 주일말씀 소식', url: 'https://blog.naver.com/soguem26', shot: true, thumb: 'img/thumb/ujb-blog.jpg' },
+          { name: '의정부교회 카페',   short: '교회 카페',   type: 'cafe', desc: '주일말씀 소식 카페',                 url: 'https://cafe.naver.com/jbchujb',  shot: true, thumb: 'img/thumb/ujb-cafe.jpg' },
+        ],
+      },
+      {
+        title: '생명의말씀선교회', feature: true,
+        items: [
+          { name: '생명의말씀선교회 블로그', short: '선교회 블로그', type: 'blog', desc: '생명의말씀선교회 공식 블로그', url: 'https://blog.naver.com/lifeword01', shot: true, thumb: 'img/thumb/lifeword-blog.jpg' },
+          { name: '생명의말씀선교회 카페',   short: '선교회 카페',   type: 'cafe', desc: '생명의말씀선교회 공식 카페',   url: 'https://cafe.naver.com/jbchorg',   shot: true, thumb: 'img/thumb/lifeword-cafe.jpg' },
+        ],
+      },
+      {
+        title: '함께 보는 블로그·카페',
+        items: [
+          /* 예) { name: '○○ 블로그', type: 'blog', desc: '한 줄 소개', url: 'https://blog.naver.com/○○', shot: true }, */
+          { name: '', type: 'blog', desc: '', url: '' },
+          { name: '', type: 'blog', desc: '', url: '' },
+          { name: '', type: 'cafe', desc: '', url: '' },
+          { name: '', type: 'cafe', desc: '', url: '' },
+        ],
+      },
     ],
   },
 ];
 
 /* 찾기 화면의 추천 검색어 */
-const SEARCH_CHIPS = ['성경', '기도', '찬송', '연락처', '소식', '선교'];
+const SEARCH_CHIPS = ['성경', '기도', '찬송', '블로그', '카페', '선교'];
+
+/* 로그인 안내 — login:true 인 사이트(앱이 아닌 것)에 보여요 */
+const LOGIN_NOTE = '‘깨어있는 사람들’ 로그인 후 이용할 수 있어요. 한 번만 로그인하면 자동으로 연동돼요.';
+
+/* 아직 채우지 않은 블로그·카페 자리를 보여줄지 (false면 숨김) */
+const SHOW_EMPTY_SLOTS = true;
 
 /* ---------------- 아이콘 ---------------- */
 const ICONS = {
   blog:   '<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
   chat:   '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  cafe:   '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/>',
+  plus:   '<path d="M12 6v12M6 12h12"/>',
   home:   '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
   news:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   camera: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -122,47 +164,88 @@ const channelEmbed = (v) => {
   return m ? `https://www.youtube.com/embed/videoseries?list=UU${m[0].slice(2)}&rel=0&playsinline=1` : '';
 };
 
-/* ---------------- 미리보기 사진 ---------------- */
-const shotUrl = (url) => `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=800&h=600`;
+/* ---------------- 대표(메인) 이미지 ----------------
+   카드 사진은 아래 순서로 정해요.
+   1) thumb 사진 파일 (예: img/thumb/homepage.jpg) — 파일을 넣어 두면 가장 먼저, 가장 확실하게 나와요
+   2) 사이트의 대표 이미지(og:image)가 큰 사진이면 → 그 사진
+   3) 아니면 사이트 첫 화면(메인 화면)을 캡처한 이미지
+   4) 그래도 없으면 작은 대표 이미지(로고·프로필)를 흐린 배경 위에 가운데로
+   찾은 결과는 기기에 7일간 저장해서 다음부터는 바로 떠요. */
+const shotUrl = (url, n = 0) =>
+  `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=750&vpw=1280&vph=800${n ? `&n=${n}` : ''}`;
 const hasPreview = (it) => Boolean(it.url) && !it.direct && Boolean(it.video || it.thumb || it.shot);
 const imgFor = (it) => {
-  if (it.thumb) return it.thumb;
   if (it.video && ytId(it.video)) return `https://img.youtube.com/vi/${ytId(it.video)}/hqdefault.jpg`;
   return it.img || '';
 };
 
-/* 각 사이트의 대표 이미지(og:image)를 찾아 7일간 저장해 둡니다 */
-const CACHE_KEY = 'ujb-main-image-v1';
+const CACHE_KEY = 'ujb-main-image-v2';
 const CACHE_TTL = 7 * 24 * 3600 * 1000;
 let cache = {};
 try { cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { cache = {}; }
 const saveCache = () => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) { /* 저장 불가 */ } };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* 사진 하나 미리 불러 보기 (안 되면 null) */
+const probe = (src, ms = 15000) => new Promise((resolve) => {
+  if (!src) { resolve(null); return; }
+  const im = new Image();
+  im.referrerPolicy = 'no-referrer';
+  const t = setTimeout(() => { im.onload = im.onerror = null; resolve(null); }, ms);
+  im.onload = () => { clearTimeout(t); resolve(im); };
+  im.onerror = () => { clearTimeout(t); resolve(null); };
+  im.src = src;
+});
+
+/* 메인 화면 캡처 — 처음엔 '만드는 중' 그림이 와서, 진짜 캡처가 올 때까지 몇 번 다시 받아요 */
+async function captureMain(url) {
+  for (let n = 0; n < 5; n++) {
+    const im = await probe(shotUrl(url, n));
+    if (im && im.naturalWidth >= 1000) return im.src;
+    await wait(2500 + n * 1500);
+  }
+  return '';
+}
 
 const pending = new Map();
 function resolveImage(it) {
-  if (!it.shot || it.thumb || !it.url || it.resolved) return Promise.resolve();
-  if (pending.has(it.url)) return pending.get(it.url);
+  if (it.resolved || !it.url || !(it.shot || it.thumb)) return Promise.resolve();
+  if (pending.has(it.url)) return pending.get(it.url).then(() => Object.assign(it, pending.get(`${it.url}#r`)));
   const job = (async () => {
+    const set = (img, kind) => { it.img = img; it.kind = kind; it.resolved = true; };
+
+    /* 1) 직접 넣은 사진 파일 */
+    if (it.thumb && await probe(it.thumb, 8000)) { set(it.thumb, 'photo'); return; }
+    if (!it.shot) { set('', ''); return; }
+
+    /* 저장해 둔 결과 */
     const hit = cache[it.url];
-    if (hit && Date.now() - hit.t < CACHE_TTL) { it.img = hit.img; it.small = hit.small; it.resolved = true; return; }
-    let img = '', small = false;
+    if (hit && Date.now() - hit.t < CACHE_TTL) { set(hit.img, hit.kind); return; }
+
+    /* 2) 사이트 대표 이미지 */
+    let og = '', ogW = 0;
     try {
       const ctl = new AbortController();
-      const timeout = setTimeout(() => ctl.abort(), 9000);
+      const timer = setTimeout(() => ctl.abort(), 9000);
       const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(it.url)}`, { signal: ctl.signal });
-      clearTimeout(timeout);
+      clearTimeout(timer);
       const json = await res.json();
       const im = json && json.status === 'success' && json.data && json.data.image;
-      if (im && im.url) {
-        img = im.url.replace(/^http:\/\//, 'https://');
-        small = Boolean(im.width && im.width < 400);   /* 로고처럼 작은 이미지는 잘리지 않게 */
-      }
-    } catch (e) { /* 아래에서 화면 캡처로 대신함 */ }
-    if (img) { cache[it.url] = { img, small, t: Date.now() }; saveCache(); }
-    else if (!it.noShot) img = shotUrl(it.url);
-    it.img = img; it.small = small; it.resolved = true;
+      if (im && im.url) { og = im.url.replace(/^http:\/\//, 'https://'); ogW = im.width || 0; }
+    } catch (e) { /* 못 찾으면 메인 화면 캡처로 */ }
+    let ogImg = og ? await probe(og, 9000) : null;
+    if (ogImg) ogW = ogImg.naturalWidth || ogW;
+
+    let img = '', kind = '';
+    if (ogImg && ogW >= 600) { img = og; kind = 'og'; }                      /* 큰 사진 */
+    else if (!it.noShot && (img = await captureMain(it.url))) kind = 'shot';   /* 3) 메인 화면 */
+    else if (ogImg) { img = og; kind = 'logo'; }                               /* 4) 작은 로고 */
+
+    if (img) { cache[it.url] = { img, kind, t: Date.now() }; saveCache(); }
+    set(img, kind);
   })();
   pending.set(it.url, job);
+  job.then(() => pending.set(`${it.url}#r`, { img: it.img, kind: it.kind, resolved: true }));
   return job;
 }
 
@@ -200,7 +283,57 @@ function newsHTML(it, key) {
 }
 
 const tintOf = {};
+const TYPE = {
+  blog: { label: '블로그', icon: 'blog' },
+  cafe: { label: '카페',   icon: 'cafe' },
+};
+const pillHTML = (type) => TYPE[type] ? `<span class="pill ${type}">${svg(TYPE[type].icon)}${TYPE[type].label}</span>` : '';
+
+function featureHTML(it, key) {
+  return `<li data-key="${key}" data-type="${esc(it.type || '')}">
+    <a class="ch-feature" ${linkAttrs(it, key)} aria-label="${esc(it.name)} — ${esc(it.desc || '')}">
+      <span class="ch-media${it.shot && !it.thumb ? ' loading' : ''}">${svg(it.icon)}</span>
+      <span class="ch-body">${pillHTML(it.type)}<b>${esc(it.name)}</b><small>${esc(it.desc || '')}</small>
+        <span class="ch-go">바로 가기 ${svg('chev', 'chev')}</span></span>
+    </a></li>`;
+}
+function rowHTML(it, key) {
+  return `<li data-key="${key}" data-type="${esc(it.type || '')}">
+    <a class="ch-row" ${linkAttrs(it, key)} aria-label="${esc(it.name)} — ${esc(it.desc || '')}">
+      <span class="ch-thumb ${esc(it.type || '')}">${svg(it.icon)}</span>
+      <span class="ch-body">${pillHTML(it.type)}<b>${esc(it.name)}</b><small>${esc(it.desc || '')}</small></span>
+      ${svg('chev', 'chev')}
+    </a></li>`;
+}
+const emptyHTML = () => `<li class="is-empty" data-type="">
+    <div class="ch-row blank" aria-hidden="true">
+      <span class="ch-thumb">${svg('plus')}</span>
+      <span class="ch-body"><b>새 블로그·카페 자리</b><small>곧 추가될 예정이에요</small></span>
+    </div></li>`;
+
+function renderChannels(sec, si) {
+  let filled = 0;
+  document.getElementById('ch').innerHTML = sec.groups.map((g, gi) => {
+    let shown = 0;
+    const list = g.items.map((it, ii) => {
+      if (!it.url) { if (!SHOW_EMPTY_SLOTS) return ''; shown++; return emptyHTML(); }
+      const key = `${si}-${gi}-${ii}`;
+      ITEMS[key] = { icon: (TYPE[it.type] || {}).icon || 'globe', ...it, section: sec.title };
+      tintOf[key] = it.type === 'cafe' ? 3 : 1;
+      shown++; filled++;
+      return g.feature ? featureHTML(ITEMS[key], key) : rowHTML(ITEMS[key], key);
+    }).join('');
+    if (!shown) return '';
+    const cls = g.feature ? 'feature' : (shown > 2 ? 'span-2' : '');
+    return `<div class="ch-group ${cls}">
+      <h3 class="ch-title">${esc(g.title)}${g.badge ? `<small>${esc(g.badge)}</small>` : ''}</h3>
+      <ul class="${g.feature ? 'ch-feature-list' : 'ch-list'}">${list}</ul></div>`;
+  }).join('');
+  document.getElementById('ch-count').textContent = filled;
+}
+
 SECTIONS.forEach((sec, si) => {
+  if (sec.layout === 'channels') { renderChannels(sec, si); return; }
   const html = sec.items.map((it, ii) => {
     const key = `${si}-${ii}`;
     ITEMS[key] = { ...it, section: sec.title };
@@ -214,35 +347,72 @@ SECTIONS.forEach((sec, si) => {
   }
 });
 
-/* 소식 카드에 대표 이미지 넣기 */
-function paintNews(key) {
+/* 카드에 대표 이미지 넣기 (소식 카드 · 블로그·카페 카드) */
+function paintThumb(key, box) {
   const it = ITEMS[key];
-  const card = document.querySelector(`#carousel [data-key="${key}"] .news-card`);
-  if (!card) return;
-  card.classList.remove('loading');
+  box.classList.remove('loading');
+  const tiny = box.classList.contains('ch-thumb');   /* 작은 네모 칸 */
   const src = imgFor(it);
-  if (!src) return;
+  if (!src || (tiny && it.kind === 'shot')) return;  /* 작은 칸엔 화면 캡처 대신 아이콘 */
+  box.querySelectorAll('img').forEach((o) => o.remove());
   const im = new Image();
   im.alt = '';
   im.decoding = 'async';
   im.referrerPolicy = 'no-referrer';
-  if (it.small) im.className = 'contain';
+  if (it.kind === 'logo' && !tiny) {
+    im.className = 'contain';
+    box.style.setProperty('--fill', `url("${src.replace(/"/g, '%22')}")`);
+    box.classList.add('has-fill');
+  }
+  if (it.kind === 'shot') im.classList.add('shot');
   im.onload = () => im.classList.add('ready');
-  im.onerror = () => {
-    if (it.url && !it.noShot && !it.thumb && !it.video && im.src !== shotUrl(it.url)) {
-      im.className = ''; it.small = false; it.img = shotUrl(it.url); im.src = it.img;
-    } else im.remove();
-  };
+  im.onerror = () => { im.remove(); box.classList.remove('has-fill'); };
   im.src = src;
-  card.insertBefore(im, card.querySelector('.shade'));
+  const shade = box.querySelector('.shade');
+  if (shade) box.insertBefore(im, shade); else box.appendChild(im);
 }
 (async () => {
-  const keys = Object.keys(ITEMS).filter((k) => k.startsWith(`${SECTIONS.findIndex((s) => s.layout === 'carousel')}-`));
-  keys.filter((k) => ITEMS[k].thumb || ITEMS[k].video).forEach(paintNews);
-  const queue = keys.filter((k) => ITEMS[k].shot && !ITEMS[k].thumb);
-  const worker = async () => { while (queue.length) { const k = queue.shift(); await resolveImage(ITEMS[k]); paintNews(k); } };
-  await Promise.all([worker(), worker()]);
+  const targets = Object.keys(ITEMS).map((k) => {
+    const box = document.querySelector(`[data-key="${k}"] .news-card, [data-key="${k}"] .ch-media, [data-key="${k}"] .ch-thumb`);
+    return box ? { k, box } : null;
+  }).filter(Boolean);
+  const auto = (it) => it.shot || it.thumb;
+  targets.filter((t) => !auto(ITEMS[t.k])).forEach((t) => paintThumb(t.k, t.box));
+  const queue = targets.filter((t) => auto(ITEMS[t.k]));
+  const worker = async () => { while (queue.length) { const t = queue.shift(); await resolveImage(ITEMS[t.k]); paintThumb(t.k, t.box); } };
+  await Promise.all([worker(), worker(), worker()]);
 })();
+
+/* PC: 일반 묶음이 하나만 보이면 한 줄 전체를 쓰게 */
+function layoutGroups() {
+  const groups = [...document.querySelectorAll('#ch .ch-group')];
+  const rest = groups.filter((g) => !g.hidden && !g.classList.contains('feature'));
+  groups.forEach((g) => g.classList.toggle('solo', rest.length === 1 && rest[0] === g));
+}
+layoutGroups();
+
+/* 블로그·카페 종류 고르기 (전체 / 블로그 / 카페) */
+function setFilter(type) {
+  document.querySelectorAll('[data-filter]').forEach((b) => {
+    const on = b.dataset.filter === type;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const groups = [...document.querySelectorAll('#ch .ch-group')];
+  groups.forEach((g) => {
+    let any = false;
+    g.querySelectorAll('li').forEach((li) => {
+      const show = type === 'all' || li.dataset.type === type;
+      li.hidden = !show;
+      if (show) any = true;
+    });
+    g.hidden = !any;
+  });
+  layoutGroups();
+  if (window.gsap && !reduceMotion) {
+    gsap.fromTo('#ch li:not([hidden])', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' });
+  }
+}
 
 /* 소식 넘기기 점 표시 */
 (() => {
@@ -484,6 +654,7 @@ function showToast(msg) {
 
 /* ---------------- 미리보기 (아래 시트) ---------------- */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wideMQ = matchMedia('(min-width: 768px)');   /* 태블릿·PC */
 const viewer = document.getElementById('viewer');
 const sheet = document.getElementById('sheet');
 const viewerBg = viewer.querySelector('.viewer-bg');
@@ -496,18 +667,19 @@ let current = null;
 let closing = false;
 
 function setViewerImage(it) {
-  const src = imgFor(it) || (it.noShot ? '' : shotUrl(it.url));
-  const old = viewerMedia.querySelector('img');
-  if (old) old.remove();
+  const src = imgFor(it);
+  viewerMedia.querySelectorAll('img').forEach((o) => o.remove());
+  viewerMedia.classList.remove('has-fill');
   if (!src) return;
   const im = new Image();
   im.alt = `${it.name} 대표 이미지`;
   im.referrerPolicy = 'no-referrer';
-  if (it.small) im.className = 'contain';
-  im.onerror = () => {
-    if (!it.noShot && im.src !== shotUrl(it.url)) { im.className = ''; im.src = shotUrl(it.url); }
-    else im.remove();
-  };
+  if (it.kind === 'logo') {
+    im.className = 'contain';
+    viewerMedia.style.setProperty('--fill', `url("${src.replace(/"/g, '%22')}")`);
+    viewerMedia.classList.add('has-fill');
+  }
+  im.onerror = () => im.remove();
   im.src = src;
   viewerMedia.appendChild(im);
 }
@@ -550,6 +722,7 @@ async function openViewer(it, opener, storeMode) {
   } else {
     viewerGo.href = it.url;
     viewerGo.innerHTML = `바로 열기 ${svg('out')}`;
+    if (it.login) { viewerNote.textContent = LOGIN_NOTE; viewerNote.hidden = false; }
   }
 
   const id = storeMode ? '' : ytId(it.video);
@@ -561,7 +734,7 @@ async function openViewer(it, opener, storeMode) {
          referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   } else if (!storeMode) {
     viewerMedia.innerHTML = `<div class="viewer-fallback">${svg(it.icon)}<span>미리보기를 불러오는 중이에요</span></div>`;
-    if (it.resolved || it.thumb || !it.shot) setViewerImage(it);
+    if (it.resolved || !(it.shot || it.thumb)) setViewerImage(it);
     else resolveImage(it).then(() => { if (current === it) setViewerImage(it); });
   }
 
@@ -570,7 +743,8 @@ async function openViewer(it, opener, storeMode) {
   closing = false;
   if (window.gsap && !reduceMotion) {
     gsap.fromTo(viewerBg, { opacity: 0 }, { opacity: 1, duration: 0.25 });
-    gsap.fromTo(sheet, { yPercent: 100 }, { yPercent: 0, y: 0, duration: 0.45, ease: 'power3.out' });
+    if (wideMQ.matches) gsap.fromTo(sheet, { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: 'power3.out' });
+    else gsap.fromTo(sheet, { yPercent: 100 }, { yPercent: 0, y: 0, duration: 0.45, ease: 'power3.out' });
   }
   viewerGo.focus({ preventScroll: true });
 }
@@ -582,13 +756,14 @@ function closeViewer() {
     viewer.hidden = true;
     viewerMedia.innerHTML = '';   /* 영상 재생도 함께 멈춤 */
     lockScroll(false);
-    if (window.gsap) gsap.set(sheet, { clearProps: 'transform' });
+    if (window.gsap) gsap.set(sheet, { clearProps: 'all' });
     if (lastOpener) lastOpener.focus({ preventScroll: true });
     closing = false;
   };
   if (window.gsap && !reduceMotion) {
     gsap.to(viewerBg, { opacity: 0, duration: 0.25 });
-    gsap.to(sheet, { yPercent: 100, duration: 0.3, ease: 'power2.in', onComplete: done });
+    if (wideMQ.matches) gsap.to(sheet, { y: 16, scale: 0.97, opacity: 0, duration: 0.2, ease: 'power2.in', onComplete: done });
+    else gsap.to(sheet, { yPercent: 100, duration: 0.3, ease: 'power2.in', onComplete: done });
   } else done();
 }
 
@@ -597,7 +772,7 @@ function closeViewer() {
   let startY = 0, dy = 0, dragging = false;
   /* 손잡이나 사진 부분을 잡고 끌어요 */
   sheet.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('#grab, .viewer-media:not(.video)')) return;
+    if (wideMQ.matches || !e.target.closest('#grab, .viewer-media:not(.video)')) return;   /* 끌어내리기는 폰에서만 */
     dragging = true; startY = e.clientY; dy = 0;
   });
   window.addEventListener('pointermove', (e) => {
@@ -705,6 +880,8 @@ document.addEventListener('click', (e) => {
   if (soon) { e.preventDefault(); showToast('아직 링크가 준비되지 않았어요'); return; }
   if (e.target.closest('[data-open-search]')) { openSearch(e.target.closest('[data-open-search]')); return; }
   if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
+  const filter = e.target.closest('[data-filter]');
+  if (filter) { setFilter(filter.dataset.filter); return; }
   const chip = e.target.closest('[data-chip]');
   if (chip) { q.value = chip.dataset.chip; runSearch(); return; }
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -716,24 +893,27 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close]')) closeViewer();
 });
 document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && searchPage.hidden && viewer.hidden && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault(); openSearch(document.querySelector('.search-btn')); return;
+  }
   if (e.key !== 'Escape') return;
   if (!viewer.hidden) closeViewer(); else closeSearch();
 });
 
 /* ---------------- 하단 탭: 지금 보고 있는 곳 표시 ---------------- */
-const tabs = [...document.querySelectorAll('.tabbar [data-tab]')];
+const tabs = [...document.querySelectorAll('.tabbar [data-tab], .topnav [data-tab]')];
 const setTab = (id) => tabs.forEach((a) => a.classList.toggle('on', a.dataset.tab === id));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) setTab(en.target.id); });
   }, { rootMargin: '-35% 0px -55% 0px' });
-  ['sermon', 'apps', 'news'].forEach((id) => io.observe(document.getElementById(id)));
+  ['sermon', 'apps', 'news', 'channels'].forEach((id) => io.observe(document.getElementById(id)));
 }
 const appbar = document.getElementById('appbar');
 window.addEventListener('scroll', () => {
   appbar.classList.toggle('scrolled', window.scrollY > 8);
   if (window.scrollY < 120) setTab('top');
-  else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) setTab('news');
+  else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) setTab('channels');
 }, { passive: true });
 tabs.forEach((a) => a.addEventListener('click', () => setTab(a.dataset.tab)));
 
@@ -778,6 +958,10 @@ tabs.forEach((a) => a.addEventListener('click', () => setTab(a.dataset.tab)));
   gsap.from('.quick .tile', {
     y: 14, scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.8)', stagger: 0.04, clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '.quick', start: 'top 88%', once: true },
+  });
+  gsap.from('#ch .ch-group', {
+    y: 28, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: '#ch', start: 'top 90%', once: true },
   });
   gsap.from('.carousel li', {
     x: 60, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity',
