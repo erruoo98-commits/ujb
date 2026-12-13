@@ -11,11 +11,12 @@
        android:'...'→ 안드로이드 Google Play 주소. 안드로이드 폰에서는 이 주소로 열림
                       (비워두면 안드로이드에서는 "아이폰 전용" 안내가 나옴)
        web:'...'    → 앱을 안 깔고 바로 볼 수 있는 웹 주소. 채우면 누를 때
-                      "웹에서 바로 보기"와 "앱 받기" 중에 고르는 창이 떠요
+                      앱이 있는 폰 → 앱으로 열기 (scheme이 있을 때) / 앱이 없거나 컴퓨터 → 이 웹사이트로 바로 이동
        noShot:true  → 대표 이미지가 없을 때 화면 캡처로 대신하지 않음 (개인정보가 있는 사이트용)
        direct:true  → 미리보기 화면 없이 바로 이동 (앱스토어 연결, 소식·블로그·카페 카드 등)
-       scheme:'...' → 앱 실행 주소 (예: 'myapp://'). 채우면 설치된 앱이 바로 열리고,
-                      설치가 안 되어 있으면 앱스토어로 이동. 비워두면 앱스토어로 이동
+       scheme:'...' → 앱 실행 주소 (예: 'tovbible://'). 앱 개발자(만든 곳)에게 받아야 해요.
+                      채우면 앱이 깔린 폰에서는 앱이 바로 열리고, 안 깔린 폰에서는 web(없으면 앱스토어)으로 이동.
+                      비워두면 web이 있으면 웹으로, 없으면 앱스토어로 이동
        short:'...'  → 아이콘 아래에 보일 짧은 이름 (없으면 name 사용)
    - 섹션 layout:  'carousel' = 옆으로 넘기는 큰 사진 카드,  'grid' = 앱 아이콘 격자
    ============================================================ */
@@ -58,10 +59,12 @@ const SECTIONS = [
         web: 'https://bible.jbch.org/' },
       { name: '암송수첩',          desc: '말씀 암송 및 관리',      icon: 'kid',    appId: '1529992404', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%EC%84%B1%EA%B2%BD%EC%95%94%EC%86%A1%EC%88%98%EC%B2%A9/id1529992404',
-        android: 'https://play.google.com/store/apps/details?id=com.hkkim.biblerecitationnotebook' },
+        android: 'https://play.google.com/store/apps/details?id=com.hkkim.biblerecitationnotebook',
+        web: '' /* 웹 주소가 있으면 넣어 주세요 */ },
       { name: '뿌리깊은싯딤나무',  short: '싯딤나무',   desc: '말씀과 찬양 듣기',    icon: 'mark',   appId: '552294904', scheme: '', direct: true,
         url: 'https://apps.apple.com/kr/app/%EB%BF%8C%EB%A6%AC%EA%B9%8A%EC%9D%80-%EC%8B%AF%EB%94%A4%EB%82%98%EB%AC%B4/id552294904',
-        android: 'https://play.google.com/store/apps/details?id=org.jbch.shittimtree' },
+        android: 'https://play.google.com/store/apps/details?id=org.jbch.shittimtree',
+        web: '' /* 웹 주소가 있으면 넣어 주세요 */ },
       { name: '찬송 & 은혜찬송',   short: '찬송가',     desc: '찬송 및 은혜찬송',       icon: 'music',  url: 'https://osan-chansong.web.app/', shot: true, login: true },
       /* 연락처 사이트: 화면 캡처가 공개 화면에 남지 않도록 미리보기 없이 바로 열려요 (noShot + direct) */
       { name: '성도연락처',        desc: '성도 연락처 확인',       icon: 'people', url: 'https://phone.jbch.org/index.php', shot: true, noShot: true, direct: true, login: true },
@@ -631,24 +634,42 @@ const PLATFORM = (() => {
   return 'other';
 })();
 
-/* 앱 열기: 아이폰 → App Store(scheme이 있으면 설치된 앱 먼저), 안드로이드 → Google Play,
-   컴퓨터이거나 그 폰용 앱이 없으면 → 스토어 고르는 창 */
+/* 앱 열기
+   - web 주소가 있는 앱: 앱이 깔린 폰은 앱으로(scheme 필요), 앱이 없거나 컴퓨터는 웹사이트로 바로
+   - web 주소가 없는 앱: 아이폰 → App Store, 안드로이드 → Google Play, 컴퓨터 → 스토어 고르는 창 */
 function openApp(it, opener) {
-  if (it.web) { openViewer(it, opener, true); return; }   /* 웹·앱 고르기 */
+  if (it.web) { openAppOrWeb(it); return; }
   if (PLATFORM === 'android' && it.android) { window.open(it.android, '_blank', 'noopener'); return; }
-  if (PLATFORM === 'ios' && it.url) { openIosApp(it); return; }
+  if (PLATFORM === 'ios' && it.url) { tryScheme(it.scheme, it.url); return; }
   openViewer(it, opener, true);
 }
-function openIosApp(it) {
-  if (!it.scheme) { window.open(it.url, '_blank', 'noopener'); return; }
+
+/* 앱이 있으면 앱으로, 없으면 웹으로 */
+function openAppOrWeb(it) {
+  const pkg = ((it.android || '').match(/[?&]id=([\w.]+)/) || [])[1];
+  if (PLATFORM === 'android' && it.scheme && pkg) {
+    /* 안드로이드: 크롬이 앱 설치 여부를 직접 판단 → 있으면 앱, 없으면 web으로 (오류 창 없음) */
+    const m = it.scheme.match(/^([a-z][\w+.-]*):\/\/(.*)$/i);
+    if (m) {
+      location.href = `intent://${m[2]}#Intent;scheme=${m[1]};package=${pkg};S.browser_fallback_url=${encodeURIComponent(it.web)};end`;
+      return;
+    }
+  }
+  if (PLATFORM === 'ios' && it.scheme) { tryScheme(it.scheme, it.web); return; }
+  window.open(it.web, '_blank', 'noopener');   /* 앱 실행 주소를 모를 때·컴퓨터: 웹으로 바로 */
+}
+
+/* 아이폰: 앱 실행 주소를 먼저 열어 보고, 1.6초 안에 앱으로 넘어가지 않으면 fallback 주소로 */
+function tryScheme(scheme, fallback) {
+  if (!scheme) { window.open(fallback, '_blank', 'noopener'); return; }
   let left = document.hidden;
   const onChange = () => { if (document.hidden) left = true; };
   document.addEventListener('visibilitychange', onChange);
   window.addEventListener('pagehide', onChange, { once: true });
-  location.href = it.scheme;
+  location.href = scheme;
   setTimeout(() => {
     document.removeEventListener('visibilitychange', onChange);
-    if (!left && !document.hidden) location.href = it.url;
+    if (!left && !document.hidden) location.href = fallback;
   }, 1600);
 }
 
