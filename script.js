@@ -13,7 +13,7 @@
        web:'...'    → 앱을 안 깔고 바로 볼 수 있는 웹 주소. 채우면 누를 때
                       "웹에서 바로 보기"와 "앱 받기" 중에 고르는 창이 떠요
        noShot:true  → 대표 이미지가 없을 때 화면 캡처로 대신하지 않음 (개인정보가 있는 사이트용)
-       direct:true  → 미리보기 화면 없이 바로 이동 (앱스토어 연결 등)
+       direct:true  → 미리보기 화면 없이 바로 이동 (앱스토어 연결, 소식·블로그·카페 카드 등)
        scheme:'...' → 앱 실행 주소 (예: 'myapp://'). 채우면 설치된 앱이 바로 열리고,
                       설치가 안 되어 있으면 앱스토어로 이동. 비워두면 앱스토어로 이동
        short:'...'  → 아이콘 아래에 보일 짧은 이름 (없으면 name 사용)
@@ -43,8 +43,8 @@ const SECTIONS = [
     title: '교회 소식',
     layout: 'carousel',
     items: [
-      { name: '주일 포토 스토리',      short: '포토 스토리',   desc: '예배와 교회 안에서 함께한 순간들', icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true, thumb: 'img/thumb/photo-story.jpg' },
-      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '교회 행사와 주요 소식',           icon: 'home',   url: 'https://ujb.jbch.org/', shot: true, thumb: 'img/thumb/homepage.jpg' },
+      { name: '주일 포토 스토리',      short: '포토 스토리',   desc: '예배와 교회 안에서 함께한 순간들', icon: 'camera', url: 'https://ujb.jbch.org/newsnotice/news/list.php?flag=1&chId=87', shot: true, direct: true, thumb: 'img/thumb/photo-story.jpg' },
+      { name: '의정부교회 홈페이지',   short: '홈페이지',   desc: '교회 행사와 주요 소식',           icon: 'home',   url: 'https://ujb.jbch.org/', shot: true, direct: true, thumb: 'img/thumb/homepage.jpg' },
     ],
   },
   {
@@ -86,8 +86,8 @@ const SECTIONS = [
         desc: '교회 블로그·카페',
         soonTitle: '곧 출시될 사이트',
         items: [
-          { name: '의정부교회 블로그', short: '교회 블로그', type: 'blog', desc: '주일말씀과 교회 소식을 기록하는 공간', url: 'https://blog.naver.com/soguem26', shot: true, prefer: 'screen', thumb: 'img/thumb/ujb-blog.jpg' },
-          { name: '의정부교회 카페',   short: '교회 카페',   type: 'cafe', desc: '성도들과 소식을 나누는 교제 공간',     url: 'https://cafe.naver.com/jbchujb',  shot: true, prefer: 'screen', thumb: 'img/thumb/ujb-cafe.jpg' },
+          { name: '의정부교회 블로그', short: '교회 블로그', type: 'blog', desc: '주일말씀과 교회 소식을 기록하는 공간', url: 'https://blog.naver.com/soguem26', shot: true, direct: true, prefer: 'screen', thumb: 'img/thumb/ujb-blog.jpg' },
+          { name: '의정부교회 카페',   short: '교회 카페',   type: 'cafe', desc: '성도들과 소식을 나누는 교제 공간',     url: 'https://cafe.naver.com/jbchujb',  shot: true, direct: true, prefer: 'screen', thumb: 'img/thumb/ujb-cafe.jpg' },
           /* 곧 출시될 사이트 4곳 — 예) { name: '○○ 블로그', type: 'blog', desc: '한 줄 소개', url: 'https://…', shot: true }, */
           { name: '', url: '' },
           { name: '', url: '' },
@@ -99,8 +99,8 @@ const SECTIONS = [
         title: '생명의말씀선교회', badge: '공식', icon: 'globe', tone: 'mission',
         desc: '선교회 공식 블로그·카페',
         items: [
-          { name: '생명의말씀선교회 블로그', short: '선교회 블로그', type: 'blog', desc: '선교회의 다양한 말씀과 소식', url: 'https://blog.naver.com/lifeword01', shot: true, prefer: 'screen', thumb: 'img/thumb/lifeword-blog.jpg' },
-          { name: '생명의말씀선교회 카페',   short: '선교회 카페',   type: 'cafe', desc: '말씀과 교제의 소통 공간',     url: 'https://cafe.naver.com/jbchorg',   shot: true, prefer: 'screen', thumb: 'img/thumb/lifeword-cafe.jpg' },
+          { name: '생명의말씀선교회 블로그', short: '선교회 블로그', type: 'blog', desc: '선교회의 다양한 말씀과 소식', url: 'https://blog.naver.com/lifeword01', shot: true, direct: true, prefer: 'screen', thumb: 'img/thumb/lifeword-blog.jpg' },
+          { name: '생명의말씀선교회 카페',   short: '선교회 카페',   type: 'cafe', desc: '말씀과 교제의 소통 공간',     url: 'https://cafe.naver.com/jbchorg',   shot: true, direct: true, prefer: 'screen', thumb: 'img/thumb/lifeword-cafe.jpg' },
         ],
       },
     ],
